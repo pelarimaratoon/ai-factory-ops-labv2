@@ -182,7 +182,7 @@ phase1d-down: ## Lesson 1D: remove workloads and fake scale nodes
 # ---------------------------------------------------------------------------
 export NO_MKDOCS_2_WARNING := true
 
-.PHONY: docs-serve docs-build
+.PHONY: docs-serve docs-build web-ui
 # Port 8001 (not mkdocs' default 8000) so the docs preview can run alongside the
 # Lesson 4 inference server, which serves on the conventional OpenAI/vLLM port 8000.
 docs-serve: ## Sync lesson markdown and serve the docs site locally at http://localhost:8001
@@ -192,6 +192,9 @@ docs-serve: ## Sync lesson markdown and serve the docs site locally at http://lo
 docs-build: ## Sync lesson markdown and build the static site into site/
 	./scripts/sync-docs.sh
 	mkdocs build
+
+web-ui: ## Launch the interactive Web UI + optional local shell bridge at http://127.0.0.1:8080
+	python3 web-ui/server.py
 
 # ---------------------------------------------------------------------------
 # Cleanup
